@@ -1,0 +1,11 @@
+{
+  "name": "EchoShow 2",
+  "short_name": "EchoShow",
+  "description": "Painel inteligente EchoShow 2",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101d2d",
+  "theme_color": "#101d2d"
+}
