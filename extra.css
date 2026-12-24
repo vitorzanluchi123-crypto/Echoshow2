@@ -1,4 +1,4 @@
-:root{--vidro:30,60,100;--a:.35;--desf:12px;--raio:22px;--brilho:.25;--esp:10px}
+:root{--vidro:30,65,78;--a:.42;--desf:14px;--raio:22px;--brilho:.30;--esp:12px}
 body{background:transparent}
 .fundo{position:fixed;top:-20px;left:-20px;right:-20px;bottom:-20px;z-index:-1;background-size:cover;opacity:0;transition:opacity .8s;pointer-events:none}
 #cartoes{grid-gap:var(--esp);padding:var(--esp)}
@@ -126,3 +126,17 @@ progress{width:100%;height:6px;margin-top:8px}
   .previsao-dia { padding: 8px 2px; }
   .previsao-condicao { font-size: 9px; }
 }
+
+/* Polimento visual e correções de espaço */
+html,body{overflow-x:hidden}
+#relogio{border-bottom-color:color-mix(in srgb,var(--ciano) 50%,transparent)}
+#status{margin-top:10px}
+#cartoes>section{align-self:start}
+body.claro:not(.noite) .tela{background:linear-gradient(145deg,#eef4f7,#e4edf2)}
+body.claro:not(.noite) .tela details,body.claro:not(.noite) .tela #opcoes,body.claro:not(.noite) .tela form{background:rgba(255,255,255,.72);border-color:rgba(25,55,75,.10)}
+body.claro:not(.noite) .tela>.fechar{background:rgba(255,255,255,.88)}
+body.solido section{border-color:rgba(255,255,255,.08)}
+#sp-faixa{font-weight:600}
+#sp-artista{display:block;margin-top:4px}
+#miniaturas{display:flex;flex-wrap:wrap;gap:10px}
+#miniaturas li{display:flex;align-items:center;gap:6px}
