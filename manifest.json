@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "EchoShow 2",
   "short_name": "EchoShow",
   "description": "Painel inteligente EchoShow 2",
@@ -7,5 +8,13 @@
   "display": "standalone",
   "orientation": "landscape",
   "background_color": "#101d2d",
-  "theme_color": "#101d2d"
+  "theme_color": "#101d2d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
