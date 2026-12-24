@@ -1,0 +1,128 @@
+:root{--vidro:30,60,100;--a:.35;--desf:12px;--raio:22px;--brilho:.25;--esp:10px}
+body{background:transparent}
+.fundo{position:fixed;top:-20px;left:-20px;right:-20px;bottom:-20px;z-index:-1;background-size:cover;opacity:0;transition:opacity .8s;pointer-events:none}
+#cartoes{grid-gap:var(--esp);padding:var(--esp)}
+section,button,.botao{background:rgba(var(--vidro),var(--a));border:1px solid rgba(255,255,255,var(--brilho))}
+section{border-radius:var(--raio);box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,var(--brilho));-webkit-backdrop-filter:blur(var(--desf));backdrop-filter:blur(var(--desf))}
+body.vidro section{background:linear-gradient(145deg,rgba(255,255,255,var(--brilho)),transparent 45%),rgba(var(--vidro),var(--a))}
+body.solido section{background:var(--cartao);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){section{background:var(--cartao)!important}}
+#relogio,#cartoes h2{text-shadow:0 1px 6px var(--fundo)}
+body.centro #relogio{text-align:center}
+body.fino #hora{font-weight:100}body.forte #hora{font-weight:700}
+body.grade #cartoes{grid-template-columns:1fr 1fr}body.grade #c-spotify{grid-column:1/-1}
+body.claro:not(.noite){--fundo:#e8eef6;--cartao:#fff;--texto:#0b1628;--suave:#3d4f68}
+body.claro:not(.noite) input,body.claro:not(.noite) select{background:#fff}
+body.parado *{animation:none!important;transition:none!important}
+body.ambiente #cartoes,body.ambiente nav,body.ambiente #status{display:none}
+body.ambiente #relogio{border:0;grid-column:1/-1}
+summary{padding:12px 0;font-size:18px}
+#sp-capa{width:80px;height:80px;border-radius:12px;margin-right:12px}
+progress{width:100%;height:6px;margin-top:8px}
+#miniaturas img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+
+
+/* ---------- Cartão de clima reorganizado ---------- */
+#c-clima { min-width: 0; overflow: hidden; }
+#clima { min-width: 0; }
+.clima-vazio, .clima-mensagem {
+  margin: 4px 0;
+  color: var(--suave);
+  line-height: 1.5;
+}
+.clima-atual {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 18px);
+  min-width: 0;
+  padding: 4px 0 2px;
+}
+.clima-icone-atual {
+  flex: 0 0 auto;
+  font-size: clamp(34px, 8vw, 54px);
+  line-height: 1;
+}
+.clima-temperatura {
+  flex: 0 0 auto;
+  font-size: clamp(34px, 8vw, 48px);
+  font-weight: 300;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.clima-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.clima-condicao {
+  font-size: clamp(13px, 2.4vw, 16px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.clima-cidade {
+  color: var(--suave);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.clima-sensacao {
+  margin: 5px 0 12px;
+  color: var(--suave);
+  font-size: 13px;
+}
+.clima-titulo-prev {
+  margin: 12px 0 7px;
+  color: var(--suave);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+#c-clima .previsao {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 0;
+  text-align: center;
+}
+.previsao-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 4px;
+  border-radius: 13px;
+  background: rgba(127, 160, 200, .10);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.previsao-nome {
+  color: var(--suave);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.previsao-icone { font-size: 22px; line-height: 1.2; }
+.previsao-condicao {
+  min-height: 2.4em;
+  color: var(--suave);
+  font-size: 10px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.previsao-max { font-size: 13px; font-weight: 600; }
+.previsao-min { color: var(--suave); font-size: 12px; }
+.clima-atualizacao {
+  margin: 9px 0 0;
+  color: var(--suave);
+  font-size: 10px;
+  text-align: right;
+}
+@media (max-width: 390px) {
+  .clima-atual { gap: 7px; }
+  .clima-icone-atual { font-size: 32px; }
+  .clima-temperatura { font-size: 34px; }
+  #c-clima .previsao { gap: 4px; }
+  .previsao-dia { padding: 8px 2px; }
+  .previsao-condicao { font-size: 9px; }
+}
